@@ -153,3 +153,10 @@ LinkedIn: https://www.linkedin.com/in/perumalla-anusha
 The interactive Power BI dashboard provides an overview of restaurant performance, customer ratings, cuisine popularity, location distribution, pricing, online ordering, and table booking.
 
 ![Zomato Power BI Dashboard](visualizations/powerbi_dashboard.png)
+## Streamlit Dashboard
+
+An interactive web-based analytics dashboard developed using Python and Streamlit to explore Zomato restaurant data.
+
+The dashboard provides key performance indicators, restaurant location analysis, customer rating distribution, and interactive filters for exploring restaurant listings.
+
+![Zomato Streamlit Dashboard](visualizations/streamlit_dashboard.png)
