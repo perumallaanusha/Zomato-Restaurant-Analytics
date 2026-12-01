@@ -1,0 +1,16 @@
+{
+  "name": "Zomato Restaurant Intelligence",
+  "dataColors": [
+    "#C44D42",
+    "#477B66",
+    "#D49A3A",
+    "#477A9E",
+    "#8064A2",
+    "#6F9E8A",
+    "#D98F70",
+    "#64727D"
+  ],
+  "background": "#F7F5F1",
+  "foreground": "#25323A",
+  "tableAccent": "#C44D42"
+}
