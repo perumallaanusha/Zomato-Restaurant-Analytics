@@ -148,3 +148,8 @@ LinkedIn: https://www.linkedin.com/in/perumalla-anusha
 ---
 
 *This project was developed as a practical data analytics project using Python, SQL, Power BI, and Streamlit.*
+## Power BI Dashboard
+
+The interactive Power BI dashboard provides an overview of restaurant performance, customer ratings, cuisine popularity, location distribution, pricing, online ordering, and table booking.
+
+![Zomato Power BI Dashboard](visualizations/powerbi_dashboard.png)
