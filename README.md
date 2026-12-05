@@ -1,3 +1,9 @@
+## Live Dashboard
+
+Explore the deployed Zomato Restaurant Analytics dashboard:
+
+[**Open Live Dashboard**](https://perumallaanusha-zomato-restaurant-analytics-dashboardapp-vonieh.streamlit.app/)
+
 # Zomato Restaurant Analytics
 
 An end-to-end data analytics project that transforms Zomato restaurant data into meaningful business insights using Python, SQL, MySQL, Power BI, and Streamlit.
