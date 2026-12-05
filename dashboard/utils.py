@@ -1,11 +1,12 @@
-import os
-from huggingface_hub import hf_hub_download
 """Data loading, normalization, and filter helpers for the Streamlit app."""
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Iterable
+
+from huggingface_hub import hf_hub_download
 
 import numpy as np
 import pandas as pd
