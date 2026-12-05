@@ -1,7 +1,8 @@
 """Interactive Zomato Restaurant Analytics dashboard."""
-from huggingface_hub import hf_hub_download
+
 from __future__ import annotations
 
+from huggingface_hub import hf_hub_download
 from pathlib import Path
 
 import numpy as np
