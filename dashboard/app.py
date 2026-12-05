@@ -42,7 +42,7 @@ def get_dataset_path():
         token=token,
     )
 
-DATA_PATH = get_dataset_path()
+DATA_PATH = Path(get_dataset_path())
 
 COLORS = {
     "ink": "#202A35",
