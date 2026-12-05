@@ -1,3 +1,5 @@
+import os
+from huggingface_hub import hf_hub_download
 """Data loading, normalization, and filter helpers for the Streamlit app."""
 
 from __future__ import annotations
@@ -37,43 +39,62 @@ def find_project_root(start: Path | None = None) -> Path:
     )
 
 
-def load_listings(csv_path: str) -> pd.DataFrame:
-    """Load only the dashboard fields, in chunks, and normalize their types.
 
-    Review and menu columns are intentionally not read: they are large and
-    are not used by the dashboard metrics or charts.
-    """
+def load_listings(csv_path: str) -> pd.DataFrame:
+    """Load dashboard data locally or download it from Hugging Face."""
+
     path = Path(csv_path)
-    if not path.is_file():
-        raise FileNotFoundError(f"Cleaned dataset not found: {path}")
+
+    # Use the local CSV when available.
+    if path.is_file():
+        dataset_path = path
+    else:
+        # Read the Hugging Face token from deployment secrets.
+        token = os.getenv("HF_TOKEN")
+
+        if not token:
+            try:
+                import streamlit as st
+                token = st.secrets["HF_TOKEN"]
+            except (ImportError, KeyError, FileNotFoundError):
+                token = None
+
+        # Download the dataset when the local CSV is unavailable.
+        dataset_path = Path(
+            hf_hub_download(
+                repo_id="anusha-perumalla/zomato-bengaluru-restaurant-data",
+                filename="data/zomato_cleaned.csv",
+                repo_type="dataset",
+                token=token,
+            )
+        )
 
     pieces = pd.read_csv(
-        path,
+        dataset_path,
         usecols=REQUIRED_COLUMNS,
         chunksize=10_000,
         low_memory=False,
         encoding="utf-8",
     )
+
     data = pd.concat(pieces, ignore_index=True)
 
-    # Re-coerce numeric fields defensively. Invalid/out-of-range values remain
-    # missing instead of entering averages, chart axes, or price groups.
     for column in ("rate", "votes", "approx_cost_for_two_people"):
         data[column] = pd.to_numeric(data[column], errors="coerce")
+
     data.loc[~data["rate"].between(0, 5), "rate"] = np.nan
     data.loc[data["votes"] < 0, "votes"] = np.nan
-    data.loc[data["approx_cost_for_two_people"] < 0, "approx_cost_for_two_people"] = np.nan
+    data.loc[
+        data["approx_cost_for_two_people"] < 0,
+        "approx_cost_for_two_people"
+    ] = np.nan
 
-    # The import row number is a dashboard-only listing key, not a source ID.
     data.insert(0, "_listing_id", np.arange(len(data), dtype=np.int64))
 
-    # Keep categorical choices consistent even if a future refresh has case
-    # variations. Unexpected flag values are treated as unavailable.
     for column in ("online_order", "book_table"):
         canonical = data[column].astype("string").str.strip().str.casefold()
         data[column] = canonical.map({"yes": "Yes", "no": "No"})
 
-    # Trim category labels without changing long review/menu text (not loaded).
     for column in ("name", "location", "cuisines", "rest_type"):
         data[column] = data[column].map(
             lambda value: value.strip() if isinstance(value, str) else value

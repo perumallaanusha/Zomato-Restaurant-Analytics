@@ -1,5 +1,5 @@
 """Interactive Zomato Restaurant Analytics dashboard."""
-
+from huggingface_hub import hf_hub_download
 from __future__ import annotations
 
 from pathlib import Path
@@ -28,8 +28,20 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-ROOT = find_project_root(Path.cwd())
-DATA_PATH = ROOT / "data" / "zomato_cleaned.csv"
+ROOT = Path(__file__).resolve().parents[1]
+
+@st.cache_data
+def get_dataset_path():
+    token = st.secrets["HF_TOKEN"]
+
+    return hf_hub_download(
+        repo_id="anusha-perumalla/zomato-bengaluru-restaurant-data",
+        filename="data/zomato_cleaned.csv",
+        repo_type="dataset",
+        token=token,
+    )
+
+DATA_PATH = get_dataset_path()
 
 COLORS = {
     "ink": "#202A35",
